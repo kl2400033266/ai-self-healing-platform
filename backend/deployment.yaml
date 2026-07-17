@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-self-healing-platform
+  labels:
+    app: ai-self-healing-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-self-healing-platform
+  template:
+    metadata:
+      labels:
+        app: ai-self-healing-platform
+    spec:
+      containers:
+      - name: ai-self-healing-platform
+        image: ai-self-healing-platform:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
